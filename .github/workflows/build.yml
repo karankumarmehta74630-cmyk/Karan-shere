@@ -1,0 +1,59 @@
+name: Build KARAN SHARE Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-apk:
+    name: Assemble Debug APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: 2. Set up JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: 3. Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: 4. Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+
+      - name: 5. Build KARAN SHARE Debug APK
+        id: gradle_build
+        run: |
+          set -o pipefail
+          gradle assembleDebug --no-daemon --stacktrace --warning-mode=summary
+
+      - name: 6. Verify Generated APK Exists
+        if: success()
+        run: |
+          APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
+          if [ ! -f "$APK_PATH" ]; then
+            echo "::error::Expected APK not found at $APK_PATH"
+            exit 1
+          fi
+          ls -lh "$APK_PATH"
+
+      - name: 7. Upload Downloadable APK Artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: KaranShare-Complete-Debug-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
+
+      - name: 8. Build Failure Summary
+        if: failure()
+        run: |
+          echo "::error::APK build failed. Expand 'Build KARAN SHARE Debug APK' step above to inspect exact Kotlin/Gradle diagnostics."
+          exit 1
