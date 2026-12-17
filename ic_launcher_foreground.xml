@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer radar ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="3.5"
+        android:pathData="M54,23 A31,31 0 1,1 53.99,23 Z" />
+    <!-- Bidirectional P2P Transfer & Cast Emblem -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M41,45 L54,32 L67,45 L59,45 L59,56 L49,56 L49,45 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M67,63 L54,76 L41,63 L49,63 L49,52 L59,52 L59,63 Z" />
+</vector>
